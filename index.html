@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d20">
+<title>ALL-IN-ONE HUB</title>
+
+<style>
+:root {
+  --bg: #100d20;
+  --sidebar: #17132b;
+  --panel: #201a38;
+  --panel2: #2a2248;
+  --border: #3a305c;
+  --text: #f5f1ff;
+  --muted: #aaa1c5;
+  --purple: #9675ff;
+  --blue: #638dff;
+  --green: #63d7a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 22px 15px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #b99cff, #679aff);
+  color: transparent;
+  background-clip: text;
+  margin-bottom: 5px;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.menu-label {
+  color: #77708f;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 22px 10px 10px;
+}
+
+.nav-button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 5px;
+  transition: .2s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: linear-gradient(100deg, #382b62, #282e59);
+  color: white;
+}
+
+.nav-icon {
+  width: 23px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  background: #151128;
+}
+
+.search {
+  width: min(350px, 55%);
+  padding: 11px 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  font-weight: bold;
+}
+
+.content {
+  padding: 30px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card,
+.module-card,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.stat-card .label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 13px;
+}
+
+.stat-card .small {
+  color: var(--green);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.section-title {
+  margin: 30px 0 15px;
+  font-size: 17px;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.module-card {
+  min-height: 190px;
+  cursor: pointer;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+}
+
+.module-icon {
+  font-size: 31px;
+  margin-bottom: 18px;
+}
+
+.module-card h3 {
+  margin: 0 0 9px;
+}
+
+.module-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.module-tag {
+  display: inline-block;
+  color: #c8b7ff;
+  background: #392d5d;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.panel {
+  margin-top: 20px;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+button.primary {
+  background: linear-gradient(110deg, var(--purple), var(--blue));
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  background: #151128;
+  border: 1px solid var(--border);
+  color: white;
+  margin: 8px 0;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+@media(max-width:1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-sub {
+    margin-bottom: 12px;
+  }
+
+  .menu-label {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .nav-button {
+    width: auto;
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .topbar {
+    height: 60px;
+    padding: 0 13px;
+  }
+
+  .content {
+    padding: 17px;
+  }
+
+  .modules {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">ALL-IN-ONE HUB</div>
+  <div class="logo-sub">YOUR DIGITAL WORLD</div>
+
+  <div class="menu-label">GŁÓWNE</div>
+
+  <nav>
+    <button class="nav-button active" onclick="showPage('dashboard',this)">
+      <span class="nav-icon">⌂</span> Pulpit
+    </button>
+
+    <button class="nav-button" onclick="showPage('sports',this)">
+      <span class="nav-icon">🏆</span> Sport Tracker
+    </button>
+
+    <button class="nav-button" onclick="showPage('movies',this)">
+      <span class="nav-icon">🎬</span> Movie World
+    </button>
+
+    <button class="nav-button" onclick="showPage('apps',this)">
+      <span class="nav-icon">▦</span> Aplikacje
+    </button>
+  </nav>
+
+  <div class="menu-label">SYSTEM</div>
+
+  <nav>
+    <button class="nav-button" onclick="showPage('notifications',this)">
+      <span class="nav-icon">♧</span> Powiadomienia
+    </button>
+
+    <button class="nav-button" onclick="showPage('settings',this)">
+      <span class="nav-icon">⚙</span> Ustawienia
+    </button>
+  </nav>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <input class="search" id="globalSearch" placeholder="Szukaj w ALL-IN-ONE HUB...">
+  <div class="profile">
+    <div class="avatar">A</div>
+    <span>Użytkownik</span>
+  </div>
+</header>
+
+<main class="content">
+
+<section id="dashboard" class="page active">
+  <div class="heading">
+    <div>
+      <h1>Witaj w swoim centrum!</h1>
+      <div class="subtitle">Wszystkie Twoje ulubione rzeczy w jednym miejscu.</div>
+    </div>
+    <div class="date" id="currentDate"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="label">Moduły</div>
+      <strong>3</strong>
+      <div class="small">Gotowe do rozbudowy</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="label">Aplikacje</div>
+      <strong id="appCount">3</strong>
+      <div class="small">W Twoim centrum</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="label">Powiadomienia</div>
+      <strong id="notificationCount">0</strong>
+      <div class="small">Wszystko pod kontrolą</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="label">Stan systemu</div>
+      <strong style="font-size:21px;color:#63d7a1">ONLINE</strong>
+      <div class="small">System uruchomiony</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Twoje moduły</h2>
+
+  <div class="modules">
+    <div class="module-card" onclick="showPage('sports')">
+      <div class="module-icon">🏆</div>
+      <h3>SPORT TRACKER</h3>
+      <p>Wyniki, statystyki, drużyny i sportowe rankingi.</p>
+      <span class="module-tag">SPORT</span>
+    </div>
+
+    <div class="module-card" onclick="showPage('movies')">
+      <div class="module-icon">🎬</div>
+      <h3>MOVIE WORLD</h3>
+      <p>Filmy, oceny, recenzje i własna lista oglądania.</p>
+      <span class="module-tag">FILMY</span>
+    </div>
+
+    <div class="module-card" onclick="showPage('apps')">
+      <div class="module-icon">▦</div>
+      <h3>NEXUS OS</h3>
+      <p>Własne środowisko, aplikacje i ustawienia systemu.</p>
+      <span class="module-tag">SYSTEM</span>
+    </div>
+  </div>
+
+  <div class="quick-grid">
+    <div class="panel">
+      <h2>Szybki dostęp</h2>
+      <p>Otwórz swoje moduły jednym kliknięciem.</p>
+      <button class="primary" onclick="showPage('sports')">Otwórz sport</button>
+      <button class="secondary" onclick="showPage('movies')">Otwórz filmy</button>
+    </div>
+
+    <div class="panel">
+      <h2>Informacje o systemie</h2>
+      <p>ALL-IN-ONE HUB jest gotowy do dalszej rozbudowy.</p>
+      <p>Wersja: 1.0.0</p>
+    </div>
+  </div>
+</section>
+
+<section id="sports" class="page">
+  <div class="heading">
+    <div>
+      <h1>🏆 SPORT TRACKER</h1>
+      <p class="subtitle">Twoje centrum sportowe.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Moduł sportowy</h2>
+    <p>Wkrótce dodamy tutaj wyniki, drużyny, rankingi, terminarze i statystyki.</p>
+  </div>
+</section>
+
+<section id="movies" class="page">
+  <div class="heading">
+    <div>
+      <h1>🎬 MOVIE WORLD</h1>
+      <p class="subtitle">Twoja prywatna baza filmów.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Moduł filmowy</h2>
+    <p>Wkrótce dodamy tutaj wyszukiwarkę, oceny, recenzje i listy oglądania.</p>
+  </div>
+</section>
+
+<section id="apps" class="page">
+  <div class="heading">
+    <div>
+      <h1>▦ NEXUS OS</h1>
+      <p class="subtitle">Twoje własne środowisko aplikacji.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Centrum aplikacji</h2>
+    <p>Wkrótce pojawią się tu okna, narzędzia, pulpit i dodatkowe aplikacje.</p>
+  </div>
+</section>
+
+<section id="notifications" class="page">
+  <h1>Powiadomienia</h1>
+  <div class="panel">
+    <p class="empty">Nie masz jeszcze powiadomień.</p>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h1>Ustawienia</h1>
+  <div class="panel">
+    <h2>Informacje</h2>
+    <p>ALL-IN-ONE HUB</p>
+    <p>Wersja 1.0.0</p>
+    <p>Motyw: Purple</p>
+    <p>Zapisywanie: Automatyczne, przygotowane do dalszej konfiguracji.</p>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+function showPage(id, button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".nav-button").forEach(btn => {
+      if (btn.getAttribute("onclick")?.includes("'" + id + "'")) {
+        btn.classList.add("active");
+      }
+    });
+  }
+}
+
+document.getElementById("currentDate").textContent =
+  new Date().toLocaleDateString("pl-PL", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+</script>
+
+</body>
+    </html>
+    
