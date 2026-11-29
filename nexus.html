@@ -1,1 +1,198 @@
 
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d25">
+<title>NEXUS OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#100b1d;color:white;overflow:hidden}
+.desktop{height:100dvh;padding:25px;background:linear-gradient(135deg,#170d2c,#101b39,#241044);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c5a5ff}
+.clock{text-align:right;font-size:19px}
+.clock small{display:block;color:#b9afd0;font-size:12px}
+.welcome{margin-top:55px}
+.welcome h1{font-size:34px;margin-bottom:8px}
+.welcome p{color:#b9afd0}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:15px;margin-top:35px;max-width:650px}
+.app{background:#ffffff12;border:1px solid #ffffff20;border-radius:17px;padding:22px 10px;text-align:center;cursor:pointer;transition:.2s}
+.app:hover{background:#8955ca55;transform:translateY(-3px)}
+.app .symbol{font-size:35px;margin-bottom:10px}
+.app b{font-size:14px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:65px;background:#100b1dcc;border-top:1px solid #ffffff20;display:flex;align-items:center;justify-content:center;gap:15px}
+.taskbar button,.btn{border:0;border-radius:10px;padding:11px 16px;background:#7544bd;color:white;cursor:pointer}
+.window{display:none;position:absolute;top:15%;left:50%;transform:translateX(-50%);width:min(92%,520px);max-height:70%;overflow:auto;background:#201832;border:1px solid #9a6bd0;border-radius:17px;padding:20px;box-shadow:0 15px 50px #0009}
+.window.active{display:block}
+.window-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.window-head h2{margin:0;color:#d4b8ff}
+.close{background:#653a83;color:white;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+textarea,input{width:100%;padding:12px;border:1px solid #71558f;border-radius:9px;background:#120d20;color:white;margin:8px 0}
+textarea{height:180px;resize:vertical}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc button{padding:17px;border:0;border-radius:9px;background:#44305e;color:white;font-size:17px}
+#calcDisplay{text-align:right;font-size:25px}
+.file{padding:13px;background:#ffffff10;border-radius:9px;margin:8px 0}
+.settings-row{margin:15px 0}
+@media(max-width:500px){
+.desktop{padding:18px}
+.welcome{margin-top:35px}
+.welcome h1{font-size:27px}
+.apps{grid-template-columns:repeat(2,1fr);gap:10px}
+.app{padding:17px 5px}
+.taskbar{height:58px}
+}
+</style>
+</head>
+<body>
+<div class="desktop">
+ <div class="top">
+  <div class="logo">NEXUS OS</div>
+  <div class="clock"><span id="time">00:00</span><small id="date"></small></div>
+ </div>
+
+ <div class="welcome">
+  <h1>Witaj w NEXUS OS</h1>
+  <p>Twoje własne centrum aplikacji</p>
+ </div>
+
+ <div class="apps">
+  <div class="app" onclick="openApp('notes')"><div class="symbol">📝</div><b>Notatnik</b></div>
+  <div class="app" onclick="openApp('calculator')"><div class="symbol">🧮</div><b>Kalkulator</b></div>
+  <div class="app" onclick="openApp('files')"><div class="symbol">📁</div><b>Moje pliki</b></div>
+  <div class="app" onclick="openApp('settings')"><div class="symbol">⚙️</div><b>Ustawienia</b></div>
+ </div>
+
+ <div class="taskbar">
+  <button onclick="openApp('menu')">Aplikacje</button>
+  <button onclick="openApp('notes')">Notatnik</button>
+  <button onclick="closeApps()">Pulpit</button>
+ </div>
+
+ <div class="window" id="notes">
+  <div class="window-head"><h2>Notatnik</h2><button class="close" onclick="closeApps()">X</button></div>
+  <textarea id="note" placeholder="Wpisz swoją notatkę..."></textarea>
+  <button class="btn" onclick="saveNote()">Zapisz notatkę</button>
+  <p id="noteStatus"></p>
+ </div>
+
+ <div class="window" id="calculator">
+  <div class="window-head"><h2>Kalkulator</h2><button class="close" onclick="closeApps()">X</button></div>
+  <input id="calcDisplay" readonly value="0">
+  <div class="calc">
+   <button onclick="calcClear()">C</button>
+   <button onclick="calcAdd('/')">÷</button>
+   <button onclick="calcAdd('*')">×</button>
+   <button onclick="calcAdd('-')">−</button>
+   <button onclick="calcAdd('7')">7</button>
+   <button onclick="calcAdd('8')">8</button>
+   <button onclick="calcAdd('9')">9</button>
+   <button onclick="calcAdd('+')">+</button>
+   <button onclick="calcAdd('4')">4</button>
+   <button onclick="calcAdd('5')">5</button>
+   <button onclick="calcAdd('6')">6</button>
+   <button onclick="calcAdd('1')">1</button>
+   <button onclick="calcAdd('2')">2</button>
+   <button onclick="calcAdd('3')">3</button>
+   <button onclick="calcAdd('0')">0</button>
+   <button onclick="calcResult()">=</button>
+   <button onclick="calcAdd('.')">.</button>
+  </div>
+ </div>
+
+ <div class="window" id="files">
+  <div class="window-head"><h2>Moje pliki</h2><button class="close" onclick="closeApps()">X</button></div>
+  <div class="file">📄 Notatki zapisane w NEXUS OS</div>
+  <div class="file">⚙️ Ustawienia systemu</div>
+  <p>Twoje dane są przechowywane lokalnie w przeglądarce.</p>
+ </div>
+
+ <div class="window" id="settings">
+  <div class="window-head"><h2>Ustawienia</h2><button class="close" onclick="closeApps()">X</button></div>
+  <div class="settings-row">
+   <b>Kolor pulpitu</b>
+   <input type="color" id="wallpaper" value="#170d2c" onchange="changeWallpaper()">
+  </div>
+  <div class="settings-row">
+   <button class="btn" onclick="resetSettings()">Przywróć wygląd</button>
+  </div>
+ </div>
+
+ <div class="window" id="menu">
+  <div class="window-head"><h2>Wszystkie aplikacje</h2><button class="close" onclick="closeApps()">X</button></div>
+  <div class="file" onclick="openApp('notes')">📝 Notatnik</div>
+  <div class="file" onclick="openApp('calculator')">🧮 Kalkulator</div>
+  <div class="file" onclick="openApp('files')">📁 Moje pliki</div>
+  <div class="file" onclick="openApp('settings')">⚙️ Ustawienia</div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function updateClock(){
+ const now=new Date();
+ $('time').textContent=now.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+ $('date').textContent=now.toLocaleDateString('pl-PL');
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function closeApps(){
+ document.querySelectorAll('.window').forEach(w=>w.classList.remove('active'));
+}
+
+function openApp(id){
+ closeApps();
+ $(id).classList.add('active');
+}
+
+function saveNote(){
+ localStorage.setItem('nexus_note',$('note').value);
+ $('noteStatus').textContent='Notatka została zapisana.';
+}
+$('note').value=localStorage.getItem('nexus_note')||'';
+
+function calcAdd(value){
+ const display=$('calcDisplay');
+ if(display.value==='0'||display.value==='Błąd')display.value='';
+ display.value+=value;
+}
+
+function calcClear(){
+ $('calcDisplay').value='0';
+}
+
+function calcResult(){
+ const display=$('calcDisplay');
+ try{
+  if(!/^[0-9+\-*/.() ]+$/.test(display.value))throw Error();
+  const result=Function('"use strict";return ('+display.value+')')();
+  if(!Number.isFinite(result))throw Error();
+  display.value=String(result);
+ }catch(e){display.value='Błąd';}
+}
+
+function changeWallpaper(){
+ const color=$('wallpaper').value;
+ document.querySelector('.desktop').style.background=
+ 'linear-gradient(135deg,'+color+',#101b39,#241044)';
+ localStorage.setItem('nexus_wallpaper',color);
+}
+
+function resetSettings(){
+ $('wallpaper').value='#170d2c';
+ changeWallpaper();
+}
+
+const savedColor=localStorage.getItem('nexus_wallpaper');
+if(savedColor){
+ $('wallpaper').value=savedColor;
+ changeWallpaper();
+}
+</script>
+</body>
+     </html>
+
